@@ -1,0 +1,17 @@
+# Local MongoDB when Atlas TLS fails on Windows (Store Python / OpenSSL).
+# Usage:
+#   docker compose up -d
+# In .env set: MONGODB_URL=mongodb://127.0.0.1:27017
+# Then: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - goldenedge_mongo_data:/data/db
+
+volumes:
+  goldenedge_mongo_data:
